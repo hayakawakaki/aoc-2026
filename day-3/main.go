@@ -11,6 +11,7 @@ import (
 func main() {
 	tree := parseInput()
 	fmt.Println(solve(tree))
+	fmt.Println(solve2(tree))
 }
 
 func solve(tree []string) int {
@@ -28,6 +29,35 @@ func solve(tree []string) int {
 					tree[r+s][c] == '#' && // Bottom
 					tree[r+s][c+s] == '#' { // Bottom Right
 					squares++
+				}
+			}
+		}
+	}
+
+	return squares
+}
+
+func solve2(tree []string) int {
+	squares := 0
+	rows := len(tree)
+	cols := len(tree[0])
+
+	for r := range rows {
+		for c := range cols {
+			if tree[r][c] == '.' {
+				continue
+			}
+			for down := 0; down <= c; down++ {
+				for right := 1; r+down+right < rows && c+right < cols; right++ {
+					rightRow, rightCol := r+down, c+right              // Right
+					leftRow, leftCol := r+right, c-down                // Bottom
+					bottomRow, bottomCol := r+down+right, c+right-down // Bottom Right
+
+					if tree[rightRow][rightCol] == '#' &&
+						tree[leftRow][leftCol] == '#' &&
+						tree[bottomRow][bottomCol] == '#' {
+						squares++
+					}
 				}
 			}
 		}

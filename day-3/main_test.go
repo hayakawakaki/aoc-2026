@@ -89,3 +89,84 @@ func TestSolve(t *testing.T) {
 		})
 	}
 }
+
+func TestSolve2(t *testing.T) {
+	tests := []struct {
+		name string
+		grid []string
+		want int
+	}{
+		{"one: upright", []string{
+			"#...#",
+			".....",
+			".....",
+			".....",
+			"#...#",
+		}, 1},
+		{"one: slightly tilted", []string{
+			".#...",
+			"....#",
+			".....",
+			"#....",
+			"...#.",
+		}, 1},
+		{"one: diamond", []string{
+			"..#..",
+			".....",
+			"#...#",
+			".....",
+			"..#..",
+		}, 1},
+		{"one: tilted, 7x7", []string{
+			"....#..",
+			".......",
+			"#......",
+			".......",
+			"......#",
+			".......",
+			"..#....",
+		}, 1},
+		{"six: upright lattice", []string{
+			"#..#..#",
+			".......",
+			".......",
+			"#..#..#",
+			".......",
+			".......",
+			"#..#..#",
+		}, 6},
+		{"six: tilted lattice", []string{
+			"..#....",
+			"....#..",
+			".#....#",
+			"...#...",
+			"#....#.",
+			"..#....",
+			"....#..",
+		}, 6},
+		{"five: noisy map", []string{
+			"#.###",
+			".##.#",
+			"##.##",
+			".#.#.",
+			".##.#",
+		}, 5},
+		{"196: full grid", []string{
+			"#######",
+			"#######",
+			"#######",
+			"#######",
+			"#######",
+			"#######",
+			"#######",
+		}, 196},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := solve2(tt.grid); got != tt.want {
+				t.Errorf("got %d, want %d", got, tt.want)
+			}
+		})
+	}
+}
