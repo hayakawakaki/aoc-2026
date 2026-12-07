@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"cmp"
+	"errors"
 	"fmt"
 	"log"
 	"maps"
@@ -13,23 +14,41 @@ import (
 )
 
 func main() {
-	numMap := make(map[int]int)
 	input := parseInput()
 
-	for _, line := range input {
-		numMap[line]++
+	highest, lowest, err := solve(input)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Println("Highest:", highest)
+	fmt.Println("Lowest:", lowest)
+}
+
+func solve(numbers []int) (highest, lowest int, err error) {
+	numMap := make(map[int]int)
+	for _, n := range numbers {
+		numMap[n]++
 	}
 
 	keys := slices.Collect(maps.Keys(numMap))
+	if len(keys) < 3 {
+		return 0, 0, errors.New("need 3 numbers")
+	}
+
 	slices.SortFunc(keys, func(a, b int) int {
-		return cmp.Compare(numMap[b], numMap[a])
+		return cmp.Or(cmp.Compare(numMap[a], numMap[b]), cmp.Compare(a, b))
 	})
 
+	return calculate(keys[len(keys)-3:]), calculate(keys[:3]), nil
+}
+
+func calculate(nums []int) int {
 	answer := 1
-	for _, k := range keys[:3] {
-		answer *= k
+	for _, n := range nums {
+		answer *= n
 	}
-	fmt.Println(answer)
+	return answer
 }
 
 func parseInput() []int {
